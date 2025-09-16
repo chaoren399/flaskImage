@@ -1,0 +1,66 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线文字编辑器</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>在线文字编辑器</h1>
+            <div class="toolbar">
+                <button id="boldBtn" title="粗体"><b>B</b></button>
+                <button id="italicBtn" title="斜体"><i>I</i></button>
+                <button id="underlineBtn" title="下划线"><u>U</u></button>
+                <button id="headingBtn" title="标题">H1</button>
+                <button id="linkBtn" title="链接">🔗</button>
+                <button id="imageBtn" title="插入图片">🖼️</button>
+                <button id="saveBtn" title="保存">💾</button>
+                <button id="loadBtn" title="加载">📂</button>
+            </div>
+        </header>
+
+        <div class="editor-container">
+            <input type="text" id="titleInput" placeholder="请输入文章标题" class="title-input">
+            <div id="editor" class="editor" contenteditable="true" placeholder="开始编辑您的内容..."></div>
+        </div>
+
+        <div class="actions">
+            <button id="saveContentBtn" class="btn btn-primary">保存内容</button>
+            <button id="clearBtn" class="btn btn-secondary">清空内容</button>
+        </div>
+
+        <!-- 图片上传模态框 -->
+        <div id="imageModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>上传图片</h2>
+                <div class="upload-area" id="uploadArea">
+                    <p>拖拽图片到此处或点击选择文件</p>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                    <button id="selectImageBtn" class="btn btn-primary">选择图片</button>
+                </div>
+                <div id="uploadProgress" class="progress" style="display: none;">
+                    <div class="progress-bar"></div>
+                </div>
+                <div id="uploadResult"></div>
+            </div>
+        </div>
+
+        <!-- 保存模态框 -->
+        <div id="saveModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>保存内容</h2>
+                <p>内容已保存！</p>
+                <button id="closeSaveModal" class="btn btn-primary">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
